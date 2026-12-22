@@ -1,0 +1,82 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Je leverancier en je meters",
+        "description": "Per leverancier staat erbij wat die zelf noemt als netto bedrag per teruggeleverde kWh vanaf 1 januari 2027. Bron: zonsom.nl.",
+        "data": {
+          "leverancier": "Leverancier",
+          "teruglevering": "Meters voor teruglevering",
+          "afname": "Meters voor afname (mag leeg blijven)",
+          "stroomprijs": "Wat een kWh je kost"
+        },
+        "data_description": {
+          "teruglevering": "Bij een slimme meter meestal twee: tarief 1 en tarief 2.",
+          "afname": "Nodig om uit te rekenen wat je misloopt zonder salderen.",
+          "stroomprijs": "Met btw en energiebelasting, zonder vaste kosten. 0,20 is het bedrag waarmee zonsom.nl rekent; neem liever dat van je contract."
+        }
+      },
+      "bedrag": {
+        "title": "Bedrag van {leverancier}",
+        "description": "Netto per teruggeleverde kWh volgens de leverancier: {bedrag} cent. Soms is dat een rekenvoorbeeld en geen toezegging; je contract gaat voor. Staat er een streepje, dan noemt de leverancier nog geen bedrag en vul je het zelf in. Lees het na op {bron}",
+        "data": {
+          "netto_cent": "Eigen bedrag uit je contract"
+        },
+        "data_description": {
+          "netto_cent": "Terugleververgoeding min terugleverkosten, in cent. Onder nul betekent dat je betaalt. Laat leeg om het bedrag van de leverancier te volgen."
+        }
+      },
+      "dynamisch": {
+        "title": "Dynamisch contract",
+        "description": "Kies de sensor met de stroomprijs van dit uur, bijvoorbeeld van je leverancier of van Nord Pool.",
+        "data": {
+          "uurprijs": "Uurprijs",
+          "opslag_cent": "Wat je leverancier daarvan aftrekt"
+        },
+        "data_description": {
+          "uurprijs": "De prijs die je voor teruglevering krijgt, dus de kale beursprijs. Euro of cent, per kWh of MWh.",
+          "opslag_cent": "2 cent is een schatting van zonsom.nl; kijk in je contract."
+        }
+      }
+    },
+    "error": {
+      "geen_verbinding": "zonsom.nl is niet bereikbaar. Probeer het later opnieuw, of kies \"Andere leverancier\" en vul je eigen bedrag in.",
+      "geen_meter": "Kies minstens één meter.",
+      "zelfde_meter": "Een meter kan niet tegelijk teruglevering en afname zijn."
+    },
+    "abort": {
+      "already_configured": "Deze leverancier volg je al met deze meters.",
+      "reconfigure_successful": "Gewijzigd."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "netto": {
+        "name": "Netto per kWh"
+      },
+      "voordeel": {
+        "name": "Voordeel van zelf gebruiken"
+      },
+      "opbrengst_dag": {
+        "name": "Opbrengst vandaag"
+      },
+      "opbrengst_maand": {
+        "name": "Opbrengst deze maand"
+      },
+      "opbrengst_jaar": {
+        "name": "Opbrengst dit jaar"
+      },
+      "jaar_opbrengst": {
+        "name": "Afgelopen jaar tegen 2027"
+      },
+      "jaar_verlies": {
+        "name": "Per jaar kwijt zonder salderen"
+      }
+    },
+    "binary_sensor": {
+      "kost_geld": {
+        "name": "Terugleveren kost nu geld"
+      }
+    }
+  }
+}

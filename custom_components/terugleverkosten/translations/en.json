@@ -1,0 +1,82 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Your supplier and meters",
+        "description": "Each supplier shows the net amount per exported kWh it publishes itself for 2027, when Dutch net metering ends. Source: zonsom.nl.",
+        "data": {
+          "leverancier": "Supplier",
+          "teruglevering": "Export meters",
+          "afname": "Import meters (optional)",
+          "stroomprijs": "What a kWh costs you"
+        },
+        "data_description": {
+          "teruglevering": "A Dutch smart meter usually has two: tariff 1 and tariff 2.",
+          "afname": "Needed to work out what you lose without net metering.",
+          "stroomprijs": "Including taxes, without fixed fees. 0.20 is the amount zonsom.nl uses; your contract is better."
+        }
+      },
+      "bedrag": {
+        "title": "Amount for {leverancier}",
+        "description": "Net per exported kWh according to the supplier: {bedrag} cents. This can be an example rather than a promise; your contract comes first. A dash means the supplier has not published an amount, so enter your own. Check it at {bron}",
+        "data": {
+          "netto_cent": "Amount from your contract"
+        },
+        "data_description": {
+          "netto_cent": "Feed-in compensation minus feed-in costs, in cents. Below zero means you pay. Leave empty to follow the supplier."
+        }
+      },
+      "dynamisch": {
+        "title": "Dynamic contract",
+        "description": "Pick the sensor with the electricity price of this hour, for example from your supplier or Nord Pool.",
+        "data": {
+          "uurprijs": "Hourly price",
+          "opslag_cent": "What your supplier deducts"
+        },
+        "data_description": {
+          "uurprijs": "The price you receive for export, so the bare market price. Euros or cents, per kWh or MWh.",
+          "opslag_cent": "2 cents is an estimate by zonsom.nl; check your contract."
+        }
+      }
+    },
+    "error": {
+      "geen_verbinding": "zonsom.nl cannot be reached. Try again later, or pick \"Andere leverancier\" (other supplier) and enter your own amount.",
+      "geen_meter": "Pick at least one meter.",
+      "zelfde_meter": "A meter cannot be both export and import."
+    },
+    "abort": {
+      "already_configured": "You already follow this supplier with these meters.",
+      "reconfigure_successful": "Changed."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "netto": {
+        "name": "Net per kWh"
+      },
+      "voordeel": {
+        "name": "Benefit of self-consumption"
+      },
+      "opbrengst_dag": {
+        "name": "Yield today"
+      },
+      "opbrengst_maand": {
+        "name": "Yield this month"
+      },
+      "opbrengst_jaar": {
+        "name": "Yield this year"
+      },
+      "jaar_opbrengst": {
+        "name": "Past year at 2027 rates"
+      },
+      "jaar_verlies": {
+        "name": "Yearly loss without net metering"
+      }
+    },
+    "binary_sensor": {
+      "kost_geld": {
+        "name": "Exporting costs money now"
+      }
+    }
+  }
+}

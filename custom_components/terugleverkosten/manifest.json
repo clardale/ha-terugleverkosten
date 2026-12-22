@@ -1,0 +1,13 @@
+{
+  "domain": "terugleverkosten",
+  "name": "Terugleverkosten 2027",
+  "after_dependencies": ["recorder"],
+  "codeowners": [],
+  "config_flow": true,
+  "documentation": "https://zonsom.nl/home-assistant.html",
+  "integration_type": "service",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/clardale/ha-terugleverkosten/issues",
+  "requirements": [],
+  "version": "0.1.0"
+}

@@ -1,0 +1,31 @@
+name: controle
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: "17 5 * * 1" # elke maandag: een nieuwe Home Assistant kan iets breken
+permissions:
+  contents: read
+jobs:
+  hassfest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: home-assistant/actions/hassfest@master
+  hacs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hacs/action@main
+        with:
+          category: integration
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: uv venv --python 3.14 && uv pip install pytest-homeassistant-custom-component ruff
+      # het testpakket pint niet alles; neem de versies waar deze Home Assistant op rekent
+      - run: grep -v '^#' .venv/lib/python3.14/site-packages/homeassistant/package_constraints.txt > /tmp/c.txt && uv pip install -c /tmp/c.txt habluetooth
+      - run: .venv/bin/ruff check . && .venv/bin/ruff format --check .
+      - run: .venv/bin/python -m pytest -q
