@@ -15,8 +15,8 @@ rekenvoorbeelden, geen toezegging.*
 [![Open je Home Assistant en voeg deze repository toe aan de Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=clardale&repository=ha-terugleverkosten&category=integration)
 
 1. Druk op de knop hierboven. Of ga naar *Instellingen*, *Marketplace*, *Via link toevoegen* en plak
-   `https://github.com/clardale/ha-terugleverkosten`. De eerste keer vraagt Home Assistant je om GitHub te koppelen; daar heb je een
-   gratis GitHub-account voor nodig. Druk na het koppelen nog een keer op de knop.
+   `https://github.com/clardale/ha-terugleverkosten`. Druk op *Toevoegen*. De eerste keer vraagt Home
+   Assistant je akkoord op de risico's, en om GitHub te koppelen; daar heb je een gratis GitHub-account voor nodig. Druk na het koppelen nog een keer op de knop.
 2. Kies *Installeren*. Vraagt Home Assistant daarna om een herstart, doe die dan eerst.
 3. *Instellingen*, *Apparaten en diensten*, *Integratie toevoegen*, *Terugleverkosten 2027*.
 4. Kies je leverancier en de meters voor teruglevering, bij een slimme meter meestal tarief 1 en tarief 2.
@@ -52,7 +52,8 @@ Vaste terugleverkosten per maand rekent de integratie niet mee.
 
 ## In het energiedashboard
 
-*Instellingen*, *Dashboards*, *Energie*: kies bij teruglevering aan het net *Gebruik een entiteit met de huidige prijs*
+*Instellingen*, *Dashboards*, *Energie*, *Netaansluiting toevoegen*: kies je meter bij *Naar het net geëxporteerde
+energie*, daarna *Gebruik een entiteit met de huidige prijs*
 en dan **Netto per kWh**.
 
 ## De boiler aan als terugleveren geld kost

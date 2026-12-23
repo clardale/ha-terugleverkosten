@@ -23,7 +23,7 @@
           "netto_cent": "Eigen bedrag uit je contract"
         },
         "data_description": {
-          "netto_cent": "Terugleververgoeding min terugleverkosten, in cent. Onder nul betekent dat je betaalt. Laat leeg om het bedrag van de leverancier te volgen."
+          "netto_cent": "Terugleververgoeding min terugleverkosten, in cent. Onder nul betekent dat je betaalt. Noemt je leverancier hierboven een bedrag, dan mag dit leeg blijven."
         }
       },
       "dynamisch": {
@@ -41,6 +41,8 @@
     },
     "error": {
       "geen_verbinding": "zonsom.nl is niet bereikbaar. Probeer het later opnieuw, of kies \"Andere leverancier\" en vul je eigen bedrag in.",
+      "geen_bedrag": "Van deze leverancier kennen we nog geen bedrag. Vul het bedrag uit je contract in; 0 mag ook.",
+      "geen_leverancier": "Kies je leverancier.",
       "geen_meter": "Kies minstens één meter.",
       "zelfde_meter": "Een meter kan niet tegelijk teruglevering en afname zijn."
     },

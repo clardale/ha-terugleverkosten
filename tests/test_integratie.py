@@ -9,6 +9,7 @@ from pytest_homeassistant_custom_component.common import MockConfigEntry
 from pytest_homeassistant_custom_component.components.recorder.common import (
     async_wait_recording_done,
 )
+import voluptuous as vol
 
 from custom_components.terugleverkosten.const import DATA_URL, DOMEIN
 
@@ -163,6 +164,12 @@ async def stap(hass, flow, data):
 
 async def test_instellen_en_wijzigen(hass, site):
     flow = await hass.config_entries.flow.async_init(DOMEIN, context={"source": "user"})
+    # niets vooraf gekozen: anders klikt iemand door met de eerste leverancier van de lijst
+    assert isinstance(
+        next(k for k in flow["data_schema"].schema if k == "leverancier"), vol.Optional
+    )
+    fout = await stap(hass, flow, {k: w for k, w in BASIS.items() if k != "leverancier"})
+    assert fout["errors"] == {"leverancier": "geen_leverancier"}
     fout = await stap(hass, flow, {**BASIS, "teruglevering": []})
     assert fout["errors"] == {"teruglevering": "geen_meter"}
     fout = await stap(hass, flow, {**BASIS, "afname": [T1]})
@@ -199,3 +206,17 @@ async def test_zonder_site_kan_het_met_een_eigen_bedrag(hass, aioclient_mock):
     flow = await stap(hass, flow, {**BASIS, "leverancier": "anders"})
     klaar = await stap(hass, flow, {"netto_cent": 1})
     assert klaar["type"] is FlowResultType.CREATE_ENTRY
+
+
+@pytest.mark.parametrize("leverancier", ["vattenfall", "anders"])
+async def test_zonder_bekend_bedrag_moet_je_er_een_invullen(hass, site, leverancier):
+    flow = await hass.config_entries.flow.async_init(DOMEIN, context={"source": "user"})
+    flow = await stap(hass, flow, {**BASIS, "leverancier": leverancier})
+    # een verplicht getal vult het scherm zelf met het minimum: dat werd stil -50 cent
+    (veld,) = flow["data_schema"].schema
+    assert isinstance(veld, vol.Optional)
+    fout = await stap(hass, flow, {})
+    assert fout["step_id"] == "bedrag" and fout["errors"] == {"netto_cent": "geen_bedrag"}
+    klaar = await stap(hass, flow, {"netto_cent": 0})
+    assert klaar["type"] is FlowResultType.CREATE_ENTRY
+    assert klaar["data"]["netto_cent"] == 0

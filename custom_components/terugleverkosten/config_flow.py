@@ -71,7 +71,9 @@ class TerugConfigFlow(ConfigFlow, domain=DOMEIN):
                 # Zonder de lijst kan het nog wel met een eigen bedrag.
                 fouten["base"] = "geen_verbinding"
         if user_input is not None:
-            if not user_input[CONF_TERUG]:
+            if not user_input.get(CONF_LEVERANCIER):
+                fouten[CONF_LEVERANCIER] = "geen_leverancier"
+            elif not user_input[CONF_TERUG]:
                 fouten[CONF_TERUG] = "geen_meter"
             elif set(user_input[CONF_TERUG]) & set(user_input.get(CONF_AFNAME, [])):
                 fouten[CONF_AFNAME] = "zelfde_meter"
@@ -87,7 +89,8 @@ class TerugConfigFlow(ConfigFlow, domain=DOMEIN):
         opties.append(selector.SelectOptionDict(value=ANDERS, label="Andere leverancier"))
         schema = vol.Schema(
             {
-                vol.Required(CONF_LEVERANCIER): selector.SelectSelector(
+                # Optional: een verplichte keuzelijst zet Home Assistant zelf op de eerste leverancier.
+                vol.Optional(CONF_LEVERANCIER): selector.SelectSelector(
                     selector.SelectSelectorConfig(
                         options=opties, mode=selector.SelectSelectorMode.DROPDOWN
                     )
@@ -104,19 +107,26 @@ class TerugConfigFlow(ConfigFlow, domain=DOMEIN):
         )
 
     async def async_step_bedrag(self, user_input: dict | None = None) -> ConfigFlowResult:
-        """Een eigen bedrag: verplicht als de leverancier er geen noemt, anders mag het leeg blijven."""
+        """Een eigen bedrag: verplicht als de leverancier er geen noemt, anders mag het leeg blijven.
+
+        Het veld is altijd Optional: een verplicht getal vult Home Assistant zelf met het minimum, dus -50 cent.
+        """
         rij = self._rijen.get(self._keuze[CONF_LEVERANCIER], {})
         cent = rij.get("netto_cent_per_kwh")
         bekend = cent not in (None, "")
+        fouten: dict[str, str] = {}
         if user_input is not None:
-            return await self._klaar(user_input)
-        veld = vol.Optional(CONF_NETTO) if bekend else vol.Required(CONF_NETTO)
+            if bekend or user_input.get(CONF_NETTO) is not None:
+                return await self._klaar(user_input)
+            fouten[CONF_NETTO] = "geen_bedrag"
         zelfde = self._oud.get(CONF_LEVERANCIER) == self._keuze[CONF_LEVERANCIER]
         return self.async_show_form(
             step_id="bedrag",
             data_schema=self.add_suggested_values_to_schema(
-                vol.Schema({veld: _getal(-50, 50, "any", "ct/kWh")}), self._oud if zelfde else {}
+                vol.Schema({vol.Optional(CONF_NETTO): _getal(-50, 50, "any", "ct/kWh")}),
+                self._oud if zelfde else {},
             ),
+            errors=fouten,
             description_placeholders={
                 "leverancier": rij.get("leverancier", "Andere leverancier"),
                 "bedrag": f"{float(cent):.2f}".replace(".", ",") if bekend else "–",

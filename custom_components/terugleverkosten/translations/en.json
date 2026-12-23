@@ -23,7 +23,7 @@
           "netto_cent": "Amount from your contract"
         },
         "data_description": {
-          "netto_cent": "Feed-in compensation minus feed-in costs, in cents. Below zero means you pay. Leave empty to follow the supplier."
+          "netto_cent": "Feed-in compensation minus feed-in costs, in cents. Below zero means you pay. If your supplier states an amount above, you can leave this empty."
         }
       },
       "dynamisch": {
@@ -41,6 +41,8 @@
     },
     "error": {
       "geen_verbinding": "zonsom.nl cannot be reached. Try again later, or pick \"Andere leverancier\" (other supplier) and enter your own amount.",
+      "geen_bedrag": "This supplier does not state an amount yet. Fill in the one from your contract; 0 is allowed.",
+      "geen_leverancier": "Pick your supplier.",
       "geen_meter": "Pick at least one meter.",
       "zelfde_meter": "A meter cannot be both export and import."
     },
