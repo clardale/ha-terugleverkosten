@@ -1,7 +1,7 @@
 # Terugleverkosten 2027 voor Home Assistant
 
 Op 1 januari 2027 stopt het salderen. Deze integratie rekent met je eigen meterstanden uit wat je teruggeleverde stroom
-daarna waard is bij jouw leverancier. Gratis, **zonder account en zonder sleutel**. De bedragen komen van
+daarna waard is bij jouw leverancier. Gratis, **zonder account bij ons en zonder sleutel**. De bedragen komen van
 [zonsom.nl](https://zonsom.nl/home-assistant.html), dat bijhoudt wat 15 energieleveranciers zelf schrijven.
 *([English below](#english))*
 
@@ -12,16 +12,20 @@ rekenvoorbeelden, geen toezegging.*
 
 ## Installeren
 
-[![Open je Home Assistant en voeg deze repository toe aan HACS.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=clardale&repository=ha-terugleverkosten&category=integration)
+[![Open je Home Assistant en voeg deze repository toe aan de Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=clardale&repository=ha-terugleverkosten&category=integration)
 
-1. Druk op de knop hierboven, of voeg in HACS bij *Aangepaste repositories*
-   `https://github.com/clardale/ha-terugleverkosten` toe als type *Integratie*.
-2. Download *Terugleverkosten 2027* en start Home Assistant opnieuw.
+1. Druk op de knop hierboven. Of ga naar *Instellingen*, *Marketplace*, *Via link toevoegen* en plak
+   `https://github.com/clardale/ha-terugleverkosten`. De eerste keer vraagt Home Assistant je om GitHub te koppelen; daar heb je een
+   gratis GitHub-account voor nodig. Druk na het koppelen nog een keer op de knop.
+2. Kies *Installeren*. Vraagt Home Assistant daarna om een herstart, doe die dan eerst.
 3. *Instellingen*, *Apparaten en diensten*, *Integratie toevoegen*, *Terugleverkosten 2027*.
 4. Kies je leverancier en de meters voor teruglevering, bij een slimme meter meestal tarief 1 en tarief 2.
 
-Je kunt meer leveranciers toevoegen met dezelfde meters en ze naast elkaar zetten. Zonder HACS: kopieer
-`custom_components/terugleverkosten` naar je eigen `custom_components`.
+Je kunt meer leveranciers toevoegen met dezelfde meters en ze naast elkaar zetten.
+
+De Marketplace zit in Home Assistant sinds versie 2026.11. Op een oudere versie gaat het via [HACS](https://hacs.xyz), met
+dezelfde knop. Met de hand kan ook: kopieer `custom_components/terugleverkosten` naar de map `custom_components`
+in je configuratiemap en start Home Assistant opnieuw.
 
 ## Welk bedrag gebruikt hij?
 
@@ -75,8 +79,9 @@ Home Assistant haalt bij zonsom.nl alleen de lijst met leveranciers op. Je meter
 Dutch net metering (*salderen*) ends on 1 January 2027. This integration uses your own meter readings to work out what
 exported electricity is worth afterwards with your Dutch supplier. It provides the net amount per kWh (usable in the
 Energy dashboard), the yield per day, month and year, the past 365 days at 2027 rates, the yearly loss without net
-metering, and for dynamic contracts a binary sensor that turns on when exporting costs money. Install through HACS as a
-custom repository (type *Integration*). No account or key. The interface is available in Dutch and English.
+metering, and for dynamic contracts a binary sensor that turns on when exporting costs money. Use the button above, or go to
+*Settings*, *Marketplace*, *Add from link* and paste the address of this repository (Home Assistant 2026.11 or newer asks you to
+connect GitHub first; older versions use HACS). No key needed. The interface is available in Dutch and English.
 
 ## Bronnen
 
